@@ -123,51 +123,40 @@ INNER JOIN Departamento AS d ON d.DeptID = e.DeptID
 ORDER BY d.NombreDepto ASC, e.Salario DESC;
 
 -- Ejercicio 16. Consultar empleados con salario superior al promedio de la empresa.
-SELECT e.EmpID,
-       e.Nombre,
-       e.Apellido,
+SELECT CONCAT(e.Nombre, ' ', e.Apellido) AS nombre_completo,
        e.Salario
-FROM Empleado AS e
+FROM Empleado e
 WHERE e.Salario > (SELECT AVG(Salario) FROM Empleado)
 ORDER BY e.Salario DESC;
 
 -- Ejercicio 17. Identificar los empleados que reciben el salario más alto de toda la empresa.
-SELECT e.EmpID,
-       e.Nombre,
-       e.Apellido,
-       e.Salario
-FROM Empleado AS e
-WHERE e.Salario = (SELECT MAX(Salario) FROM Empleado)
-ORDER BY e.Apellido, e.Nombre;
+SELECT CONCAT(Nombre, ' ', Apellido) AS nombre_completo,
+       Salario
+FROM Empleado
+WHERE Salario = (SELECT MAX(Salario) FROM Empleado);
 
 -- Ejercicio 18. Consultar empleados cuyo salario supera el promedio de su departamento.
-SELECT e.EmpID,
-       e.Nombre,
-       e.Apellido,
-       e.Salario,
-       d.NombreDepto,
-       (SELECT AVG(e2.Salario)
-        FROM Empleado AS e2
-        WHERE e2.DeptID = e.DeptID) AS promedio_departamento
-FROM Empleado AS e
-INNER JOIN Departamento AS d ON d.DeptID = e.DeptID
-WHERE e.Salario > (SELECT AVG(e2.Salario)
-                   FROM Empleado AS e2
-                   WHERE e2.DeptID = e.DeptID)
+SELECT d.NombreDepto,
+       CONCAT(e.Nombre, ' ', e.Apellido) AS nombre_completo,
+       e.Salario
+FROM Empleado e
+INNER JOIN Departamento d ON d.DeptID = e.DeptID
+WHERE e.Salario > (
+    SELECT AVG(e2.Salario)
+    FROM Empleado e2
+    WHERE e2.DeptID = e.DeptID
+)
 ORDER BY d.NombreDepto, e.Salario DESC;
 
 -- Ejercicio 19. Identificar el departamento o los departamentos con mayor número de empleados.
 WITH ConteoPorDepartamento AS (
-    SELECT d.DeptID,
-           d.NombreDepto,
+    SELECT d.NombreDepto,
            COUNT(e.EmpID) AS cantidad_empleados
     FROM Departamento AS d
     LEFT JOIN Empleado AS e ON e.DeptID = d.DeptID
     GROUP BY d.DeptID, d.NombreDepto
 )
-SELECT DeptID,
-       NombreDepto,
-       cantidad_empleados
+SELECT NombreDepto, cantidad_empleados
 FROM ConteoPorDepartamento
 WHERE cantidad_empleados = (
     SELECT MAX(cantidad_empleados)

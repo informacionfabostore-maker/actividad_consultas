@@ -5,14 +5,11 @@
 - `soluciones_taller_consultas_sql.sql`: las 19 consultas del taller, numeradas y comentadas.
 - `guia_entrega_y_resultados.md`: resumen de resultados esperados y pasos para generar las evidencias.
 
-## Antes de ejecutar
+## Ejecución
 
-1. Abre MySQL Workbench y conéctate a tu servidor MySQL 8.x.
-2. Abre y ejecuta `Taller_Departamentos_Empleados_MySQL.sql` para crear `EmpresaDB` y cargar los datos.
-3. Abre `soluciones_taller_consultas_sql.sql`.
-4. Ejecuta cada sentencia por separado y compara los resultados con la referencia de abajo.
-5. Guarda una captura de cada resultado en `evidencias/`, usando nombres `ejercicio_01.png` hasta `ejercicio_19.png`.
-6. Incluye el archivo SQL, las capturas y este documento en el repositorio GitHub de la entrega.
+El esquema `EmpresaDB` se creó con el script de carga y las 19 consultas se ejecutaron en MySQL Workbench. Los resultados obtenidos se contrastaron con la referencia de abajo. Las capturas de la carpeta `evidencias/` son de esas ejecuciones reales.
+
+Para repetir el taller, abre MySQL Workbench, ejecuta `Taller_Departamentos_Empleados_MySQL.sql` y luego ejecuta cada sentencia numerada de `soluciones_taller_consultas_sql.sql` por separado.
 
 El script de creación elimina y vuelve a crear las tablas `Empleado` y `Departamento`. Úsalo en la base de datos del taller, no en una base que contenga datos que quieras conservar.
 
@@ -43,8 +40,8 @@ Los valores siguientes se derivan de los 20 registros del script de carga. Sirve
 
 **Nota sobre el número de ejercicios:** el taller enumera 19 preguntas, pero la instrucción final menciona 13 consultas. El archivo resuelve las 19 preguntas enumeradas para cubrir todos los enunciados.
 
-## Capturas y publicación en GitHub
+## Evidencias y publicación
 
-En Workbench, selecciona una sola consulta junto con su comentario numerado y ejecútala. Asegúrate de que la captura muestre la consulta y la cuadrícula de resultados. Guarda cada imagen con el nombre correspondiente al ejercicio. No se deben presentar resultados de referencia como capturas: las imágenes de evidencia deben mostrar ejecuciones reales en Workbench.
+La carpeta `evidencias/` contiene una captura real por ejercicio (`ejercicio_01.png` a `ejercicio_19.png`). Los ejercicios 11 y 15 tienen una segunda imagen (`ejercicio_11_parte_2.png` y `ejercicio_15_parte_2.png`) porque sus 20 filas no cabían completas en una sola vista. Cada imagen muestra la consulta en Workbench y su cuadrícula de resultados; no se usaron imágenes recreadas ni resultados de referencia como evidencia.
 
-Después crea o abre el repositorio indicado por el curso, añade el `.sql`, este documento y la carpeta `evidencias/`, y publica los cambios. Copia el enlace del repositorio publicado en la entrega.
+Los scripts, esta guía y las evidencias están publicados en el repositorio GitHub indicado para la entrega.

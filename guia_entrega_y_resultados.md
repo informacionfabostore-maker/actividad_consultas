@@ -42,6 +42,6 @@ Los valores siguientes se derivan de los 20 registros del script de carga. Sirve
 
 ## Evidencias y publicación
 
-La carpeta `evidencias/` contiene una captura real por ejercicio (`ejercicio_01.png` a `ejercicio_19.png`). Los ejercicios 11 y 15 tienen una segunda imagen (`ejercicio_11_parte_2.png` y `ejercicio_15_parte_2.png`) porque sus 20 filas no cabían completas en una sola vista. Cada imagen muestra la consulta en Workbench y su cuadrícula de resultados; no se usaron imágenes recreadas ni resultados de referencia como evidencia.
+El documento `evidencias/Taller_Consultas_SQL_Evidencias.pdf` reúne las capturas reales de MySQL Workbench en 21 páginas: una por ejercicio y una continuación adicional para los ejercicios 11 y 15, cuyas 20 filas no cabían completas en una sola vista. También se conservan las imágenes individuales (`ejercicio_01.png` a `ejercicio_19.png`, con las dos continuaciones). Cada captura muestra la consulta en Workbench y su cuadrícula de resultados; no se usaron imágenes recreadas ni resultados de referencia como evidencia.
 
 Los scripts, esta guía y las evidencias están publicados en el repositorio GitHub indicado para la entrega.
